@@ -5,7 +5,7 @@ export const sidebarLinks = [
     label: "Home",
   },
   {
-    imgURL: "/icons/dollar-circle.svg",
+    imgURL: "/icons/rupee-circle.svg",
     route: "/my-banks",
     label: "My Banks",
   },

@@ -380,3 +380,9 @@
     @apply text-16 font-semibold text-black-2 max-xl:hidden;
   }
 }
+
+@layer utilities {
+  .text-bankGradient {
+    @apply bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent;
+  }
+}
