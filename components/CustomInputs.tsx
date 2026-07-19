@@ -31,7 +31,9 @@ CustomInput) => {
                     placeholder={placeholder}
                     className="input-class"
                     type={name === 'password' ? 'password' : 'text'}
-                    {...field} />
+                    {...field} 
+                    value={field.value ?? ""}
+                    />
                 </FormControl>
                 <FormMessage 
                 className="form-message mt-2" />

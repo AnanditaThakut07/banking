@@ -22,6 +22,7 @@ import { z} from 'zod'
 import CustomInputs from './CustomInputs';
 import { Loader2 } from 'lucide-react';
 import { getLoggedInUser, signIn, signUp } from '@/lib/actions/user.action';
+import PlaidLink from './PlaidLink';
 //const formSchema = z.object({
     //email: z.string().email(),
         
@@ -46,14 +47,40 @@ const AuthForm = ({ type }: { type: string }) => {
       },
     })
 
-       const onSubmit = async (data: z.infer<typeof formSchema>) => {
+    const onSubmit = async (data: z.infer<typeof formSchema>) => {
   setIsLoading(true);
 
  try {
-  if (type === "sign-up") {
-    const newUser = await signUp(data);
-    setUser(newUser);
-  }
+
+
+    if(type === 'sign-up') {
+          const userData = {
+            firstName: data.firstName!,
+            lastName: data.lastName!,
+            address1: data.address1!,
+            city: data.city!,
+            state: data.state!,
+            postalCode: data.postalCode!,
+            dateOfBirth: data.dateOfBirth!,
+            ssn: data.ssn!,
+            email: data.email,
+            password: data.password
+          }
+
+         console.log("Before signUp");
+
+const newUser = await signUp(userData);
+
+console.log("After signUp", newUser);
+
+setUser(newUser);
+        }
+
+        
+  //if (type === "sign-up") {
+   // const newUser = await signUp(data);
+  //  setUser(newUser);
+ // }
 
 if (type === "sign-in") {
 const response = await signIn({
@@ -115,7 +142,7 @@ const response = await signIn({
         </header>
         {user ? (
             <div className="flex flex-col gap-4">
-                
+                <PlaidLink user={user} variant="primary" />
             </div>
         ): (
             <>
