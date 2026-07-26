@@ -48,12 +48,9 @@ const AuthForm = ({ type }: { type: string }) => {
     })
 
     const onSubmit = async (data: z.infer<typeof formSchema>) => {
-  setIsLoading(true);
-
- try {
-
-
-    if(type === 'sign-up') {
+      setIsLoading(true);
+      try {
+        if (type === 'sign-up') {
           const userData = {
             firstName: data.firstName!,
             lastName: data.lastName!,
@@ -64,41 +61,25 @@ const AuthForm = ({ type }: { type: string }) => {
             dateOfBirth: data.dateOfBirth!,
             ssn: data.ssn!,
             email: data.email,
-            password: data.password
-          }
-
-         console.log("Before signUp");
-
-const newUser = await signUp(userData);
-
-console.log("After signUp", newUser);
-
-setUser(newUser);
+            password: data.password,
+          };
+          const newUser = await signUp(userData);
+          setUser(newUser);
         }
 
-        
-  //if (type === "sign-up") {
-   // const newUser = await signUp(data);
-  //  setUser(newUser);
- // }
-
-if (type === "sign-in") {
-const response = await signIn({
-     email: data.email,
-    password: data.password,
-  })
-
-     if(response) router.push('/');
- 
-}
-
-  // Leave sign-in commented for now if you want
-} catch (error) {
-  console.log(error);
-} finally {
-  setIsLoading(false);
-}
-}
+        if (type === 'sign-in') {
+          const response = await signIn({
+            email: data.email,
+            password: data.password,
+          });
+          if (response) router.push('/');
+        }
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
 
 
 

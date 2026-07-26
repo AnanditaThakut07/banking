@@ -5,6 +5,7 @@ import { sidebarLinks } from '@/constants'
 import { cn } from '@/lib/utils'
 import { usePathname } from 'next/navigation'
 import Footer from './Footer'
+import PlaidLink from './PlaidLink'
 const Sidebar = ({user }: SiderbarProps) => {
     const pathname = usePathname();
   return (
@@ -21,8 +22,6 @@ const Sidebar = ({user }: SiderbarProps) => {
           /> 
 
           <h1 className="sidebar-logo">Horizon</h1>
-
-                
 
         </Link>
         {sidebarLinks.map((item) => {
@@ -50,7 +49,7 @@ const Sidebar = ({user }: SiderbarProps) => {
         </Link>
             )
         })}
-    
+        <PlaidLink user={user} />
 
         </nav>
 

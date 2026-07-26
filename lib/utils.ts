@@ -66,15 +66,15 @@ export const formatDateTime = (dateString: Date) => {
   };
 };
 
-export function formatAmount(amount: number): string {
+export const formatAmount = (amount: number) => {
   const formatter = new Intl.NumberFormat("en-IN", {
     style: "currency",
     currency: "INR",
-    minimumFractionDigits: 2,
+     minimumFractionDigits: 2,
   });
 
   return formatter.format(amount);
-}
+};
 
 export const parseStringify = (value: any) => JSON.parse(JSON.stringify(value));
 
